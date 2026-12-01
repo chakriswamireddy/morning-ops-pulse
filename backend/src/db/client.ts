@@ -7,9 +7,9 @@ export function createPool(): Pool {
 
   return new Pool({
     connectionString,
-    max: 10,
+    max: process.env.VERCEL ? 3 : 10,
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: 10_000,
   });
 }
 
